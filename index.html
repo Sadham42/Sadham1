@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Vaanga Pazhagalam – Part 1</title>
+<title>Vaanga Pazhagalam</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --pink:#ffd6e0; --pink-deep:#ff7aa2; --yellow:#fff1b8; --cream:#fffaf0;
-    --ink:#4a2c3a; --green:#7bd389;
+    --ink:#4a2c3a; --green:#7bd389; --gold:#b58500;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -19,110 +19,165 @@
     background:radial-gradient(circle at 20% 15%,var(--yellow) 0,transparent 45%),
                radial-gradient(circle at 85% 85%,var(--pink) 0,transparent 50%),
                var(--cream);
-    min-height:100vh;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:20px;
+    min-height:100vh;min-height:100dvh;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:12px;
   }
   .float{position:fixed;font-size:22px;opacity:.55;pointer-events:none;animation:drift linear infinite;z-index:0}
   @keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
 
   .card{
     position:relative;z-index:1;width:100%;max-width:420px;background:#fff;border-radius:28px;
-    padding:34px 24px 30px;text-align:center;border:3px dashed var(--pink-deep);
+    padding:clamp(18px,3.5vh,34px) 20px clamp(16px,3vh,30px);text-align:center;border:3px dashed var(--pink-deep);
     box-shadow:0 14px 0 -4px var(--pink),0 22px 40px rgba(255,122,162,.25);
   }
-  .tag{font-family:'Caveat',cursive;font-size:20px;color:var(--pink-deep);letter-spacing:.5px}
-  h1{font-size:34px;line-height:1.1;font-weight:800;margin:4px 0 2px}
-  h1 span{display:block;font-family:'Caveat',cursive;font-size:26px;color:#b58500;font-weight:700}
-  .bowl{font-size:64px;margin:18px 0 6px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
-  .q{font-size:22px;font-weight:700;margin:6px 0 26px;line-height:1.35}
-  .q em{font-style:normal;color:var(--pink-deep)}
+  section{display:none}
+  section.active{display:block;animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes popin{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 
-  .btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px}
   button{
     font-family:inherit;font-weight:800;font-size:20px;border:none;cursor:pointer;
     padding:12px 34px;border-radius:999px;transition:transform .15s;
   }
+  .big-btn{background:var(--pink-deep);color:#fff;box-shadow:0 5px 0 #d9567f;animation:pulse 1.6s infinite}
+  .big-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9567f}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  /* SCREEN 0 - intro */
+  #s0{padding:clamp(10px,4vh,40px) 0}
+  .who{font-size:22px;font-weight:700;line-height:1.3;color:var(--pink-deep)}
+  .who b{color:var(--ink)}
+  .hero{font-size:clamp(46px,13vw,60px);font-weight:800;line-height:1;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero span{display:block;color:var(--gold)}
+  .wave{font-size:44px;display:inline-block;animation:waveh 1.4s ease-in-out infinite;transform-origin:70% 80%}
+  @keyframes waveh{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}
+  .hint{font-family:'Caveat',cursive;font-size:26px;margin:26px 0 4px}
+  .arrow{font-size:34px;display:block;animation:down 1s ease-in-out infinite;margin-bottom:10px}
+  @keyframes down{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* SCREEN 1 - yes/no */
+  .tag{font-family:'Caveat',cursive;font-size:20px;color:var(--pink-deep);letter-spacing:.5px}
+  h1{font-size:34px;line-height:1.1;font-weight:800;margin:4px 0 2px}
+  h1 span{display:block;font-family:'Caveat',cursive;font-size:26px;color:var(--gold);font-weight:700}
+  .bowl{font-size:64px;margin:18px 0 6px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .q{font-size:22px;font-weight:700;margin:6px 0 26px;line-height:1.35}
+  .q em{font-style:normal;color:var(--pink-deep)}
+  .btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px}
   #yes{background:var(--green);color:#fff;box-shadow:0 5px 0 #4fa95e;animation:pulse 1.6s infinite}
   #yes:active{transform:translateY(3px);box-shadow:0 2px 0 #4fa95e}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
   #no{background:#eee;color:#888;box-shadow:0 5px 0 #ccc;touch-action:none;user-select:none}
   #no.loose{position:fixed;z-index:50;transition:left .18s ease-out,top .18s ease-out}
 
-  #screen2{display:none}
-  .yay{font-family:'Caveat',cursive;font-size:44px;color:var(--pink-deep);line-height:1}
+  /* SCREEN 2 - details */
+  .yay{font-family:'Caveat',cursive;font-size:38px;color:var(--pink-deep);line-height:1}
   .meme{
-    position:relative;margin:16px auto 20px;width:100%;max-width:340px;aspect-ratio:515/388;
+    position:relative;margin:10px auto 14px;width:auto;height:min(20vh,170px);aspect-ratio:515/388;max-width:100%;
     border-radius:20px;overflow:hidden;border:4px solid var(--ink);background:var(--yellow);
     transform:rotate(-2deg);box-shadow:6px 6px 0 var(--pink-deep);
   }
   .meme img,.meme svg{width:100%;height:100%;object-fit:cover;display:block}
-  .meme .cap{
-    position:absolute;left:0;right:0;bottom:10px;padding:0 10px;
-    font-family:Impact,'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:#fff;
-    text-transform:uppercase;letter-spacing:.5px;
-    text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 0 #000;
-  }
-  .info{background:var(--cream);border-radius:18px;padding:16px;margin:8px 0 14px;text-align:left;border:2px solid var(--yellow)}
-  .row{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:18px;font-weight:700}
+  .info{background:var(--cream);border-radius:18px;padding:10px 14px;margin:6px 0 10px;text-align:left;border:2px solid var(--yellow)}
+  .row{display:flex;gap:12px;align-items:center;padding:3px 0;font-size:17px;font-weight:700}
   .row .ic{font-size:26px;width:34px;text-align:center}
   .row small{display:block;font-weight:500;font-size:14px;opacity:.7}
   .maps{
     display:inline-block;margin-top:4px;background:var(--pink-deep);color:#fff;text-decoration:none;
     font-weight:800;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #d9567f;font-size:17px
   }
-  .walk{font-size:19px;font-weight:700;margin:20px 0 8px;line-height:1.4}
-  .walker{font-size:30px;display:inline-block;animation:walk 3s linear infinite}
+  .walk{font-size:17px;font-weight:700;margin:12px 0 4px;line-height:1.4}
+  .nw{white-space:nowrap}
+  .walker{font-size:26px;display:inline-block;animation:walk 3s linear infinite}
   @keyframes walk{0%{transform:translateX(-40px)}50%{transform:translateX(40px)}50.01%{transform:translateX(40px) scaleX(-1)}100%{transform:translateX(-40px) scaleX(-1)}}
-  .board{
-    font-family:'Caveat',cursive;font-size:24px;margin-top:16px;padding:12px 14px;
-    background:var(--yellow);border-radius:12px;transform:rotate(1.5deg);border:2px dashed #d4a700
-  }
-  .foot{font-family:'Caveat',cursive;font-size:18px;opacity:.6;margin-top:18px}
+  #part2{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #d4a700;border:2px dashed #d4a700;margin-top:12px;font-size:18px;padding:10px 24px}
+  #part2:active{transform:translateY(3px);box-shadow:0 2px 0 #d4a700}
+
+  /* SCREEN 3 - clock */
+  #s3{padding:clamp(10px,4vh,40px) 0}
+  .clock{width:200px;height:200px;margin:6px auto 26px;position:relative;border-radius:50%;
+    background:#fff;border:8px solid var(--ink);box-shadow:8px 8px 0 var(--pink-deep);animation:shake .5s ease-in-out infinite}
+  @keyframes shake{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  .clock .mark{position:absolute;left:50%;top:6px;width:4px;height:14px;margin-left:-2px;background:var(--ink);border-radius:2px;transform-origin:2px 86px}
+  .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:4px}
+  .hand.h{width:8px;height:48px;margin-left:-4px;background:var(--ink)}
+  .hand.m{width:6px;height:70px;margin-left:-3px;background:var(--ink)}
+  .hand.s{width:3px;height:78px;margin-left:-1.5px;background:var(--pink-deep)}
+  .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--pink-deep);border:3px solid var(--ink)}
+  .soon{font-size:clamp(26px,7.5vw,32px);font-weight:800;line-height:1.25}
+  .soon span{display:block;font-family:'Caveat',cursive;font-size:24px;color:var(--pink-deep);font-weight:700;margin-top:10px}
+
+  .foot{font-family:'Caveat',cursive;font-size:16px;opacity:.6;margin-top:12px}
   .confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:100;pointer-events:none;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-  .pop{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
-  @keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+  @media (max-height:720px){
+    .meme{height:min(17vh,150px);margin:6px auto 10px}
+    .yay{font-size:32px}
+    .row{font-size:15px;padding:1px 0}.row .ic{font-size:22px}.row small{font-size:12px}
+    .maps{padding:8px 20px;font-size:15px}
+    .walk{font-size:15px;margin:8px 0 2px}.walker{font-size:22px}
+    #part2{margin-top:8px;padding:8px 20px;font-size:16px}
+    .foot{margin-top:6px;font-size:14px}
+    .clock{width:170px;height:170px}.clock .mark{transform-origin:2px 71px}
+    .hand.h{height:40px}.hand.m{height:58px}.hand.s{height:64px}
+  }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <!-- SCREEN 1 -->
-  <section id="screen1">
+
+  <!-- SCREEN 0: intro -->
+  <section id="s0" class="active">
+    <div class="wave">👋</div>
+    <p class="who"><b>Sabrin</b> from <b>Kuniyamuthur</b> avargale</p>
+    <div class="hero">Vaanga <span>Pazhagalam</span></div>
+    <p class="hint">Click here to start pazhagifying</p>
+    <span class="arrow">👇</span>
+    <button class="big-btn" id="start">Vaanga Pazhagalam</button>
+  </section>
+
+  <!-- SCREEN 1: yes / no -->
+  <section id="s1">
     <div class="tag">~ oru chinna invitation ~</div>
     <h1>Vaanga Pazhagalam<span>Part 1</span></h1>
     <div class="bowl">🍜</div>
-    <p class="q">Hello <em>Chamathu pulla Sabrin</em>,<br>soru saapda polaam variya?</p>
+    <p class="q">Hello <em>Chamathu pulla</em>,<br>soru saapda polaam variya?</p>
     <div class="btns">
-      <button id="yes">Varenunga</button>
-      <button id="no">Varla Varla</button>
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
     </div>
   </section>
 
-  <!-- SCREEN 2 -->
-  <section id="screen2">
+  <!-- SCREEN 2: details -->
+  <section id="s2">
     <div class="yay">Yaaaay! 🎉</div>
-
     <div class="meme">
       <img id="memeImg" src="soru.jpg" alt="Odi vaanga soru podraanga">
     </div>
-
     <div class="info">
       <div class="row"><span class="ic">📅</span><div>Saturday, 12 Dec<small>Sanikizhamai</small></div></div>
-      <div class="row"><span class="ic">⏰</span><div>5:00 PM<small>Late ah vandha adi vizhum 😄</small></div></div>
-      <div class="row"><span class="ic">📍</span><div>INDCHICOO<small>Madi mela ukandhu sapidum hotel pa, Race course la iruku</small></div></div>
+      <div class="row"><span class="ic">⏰</span><div>5:00 PM<small>Konjam late aanaalum paravaala 😄</small></div></div>
+      <div class="row"><span class="ic">📍</span><div>INDCHICOO<small>Race Course, Coimbatore</small></div></div>
       <div style="text-align:center;margin-top:10px">
         <a class="maps" href="https://maps.app.goo.gl/BbdzGe6ga4UoPAs16" target="_blank" rel="noopener">Open in Maps 🗺️</a>
       </div>
     </div>
-
-    <p class="walk">Nalla mooku mutta thinnuttu, digestion-ku romantic-aa<br>oru round walk povom Race Course-la hehehe 💕</p>
+    <p class="walk">Nalla thinnuttu, <span class="nw">digestion-ku</span> <span class="nw">romantic-aa</span> oru round walk povom <span class="nw">Race Course-la</span> 💕</p>
     <div class="walker">🚶‍♂️🚶‍♀️</div>
-
-    <div class="board"> December 20, sunday morning, vaanga pazhagalam part two nadakum pa, Marakkama vandhudu😂 🪧</div>
-
-    <div class="foot">Vaanga Pazhagalam · Part 1</div>
+    <div><button id="part2">Vaanga Pazhagalam – Part 2 ➜</button></div>
   </section>
+
+  <!-- SCREEN 3: coming soon -->
+  <section id="s3">
+    <div class="clock" id="clock">
+      <div class="hand h" id="hh"></div>
+      <div class="hand m" id="mh"></div>
+      <div class="hand s" id="sh"></div>
+      <div class="pin"></div>
+    </div>
+    <p class="soon">Neram, thethi pinnar arivikkappadum<span>~ Part 2, coming soon ~</span></p>
+    <div class="foot">Vaanga Pazhagalam</div>
+  </section>
+
 </div>
 
 <script>
@@ -137,9 +192,20 @@
     document.body.appendChild(f);
   }
 
-  // runaway No button
+  let current='s0';
+  function show(id){
+    document.getElementById(current).classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    current=id;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('start').addEventListener('click',()=>show('s1'));
+
+  // runaway No button (only active on screen 1)
   const no=document.getElementById('no');
   function runAway(e){
+    if(current!=='s1')return;
     if(e){e.preventDefault();e.stopPropagation();}
     const r=no.getBoundingClientRect();
     if(!no.classList.contains('loose')){
@@ -147,36 +213,62 @@
       no.classList.add('loose');
       void no.offsetWidth;
     }
-    const pad=12, w=r.width, h=r.height;
-    const maxX=window.innerWidth-w-pad, maxY=window.innerHeight-h-pad;
+    const pad=12,w=r.width,h=r.height;
+    const maxX=window.innerWidth-w-pad,maxY=window.innerHeight-h-pad;
     let x,y,tries=0;
     do{
       x=pad+Math.random()*(maxX-pad);
       y=pad+Math.random()*(maxY-pad);
       tries++;
-    }while(tries<20 && Math.hypot(x-r.left,y-r.top)<150);
+    }while(tries<20&&Math.hypot(x-r.left,y-r.top)<150);
     no.style.left=x+'px';no.style.top=y+'px';
   }
   no.addEventListener('mouseenter',runAway);
   no.addEventListener('pointerdown',runAway);
   no.addEventListener('touchstart',runAway,{passive:false});
   no.addEventListener('click',runAway);
-  // also dodge when cursor gets close (desktop)
   document.addEventListener('mousemove',e=>{
+    if(current!=='s1')return;
     const r=no.getBoundingClientRect();
-    const cx=r.left+r.width/2, cy=r.top+r.height/2;
-    if(Math.hypot(e.clientX-cx,e.clientY-cy)<70) runAway();
+    if(Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<70)runAway();
   });
 
-  // Yes
   document.getElementById('yes').addEventListener('click',()=>{
     no.remove();
-    document.getElementById('screen1').style.display='none';
-    const s2=document.getElementById('screen2');
-    s2.style.display='block';s2.classList.add('pop');
-    window.scrollTo({top:0,behavior:'smooth'});
+    show('s2');
     confetti();
   });
+
+  document.getElementById('part2').addEventListener('click',()=>{
+    show('s3');
+    startClock();
+  });
+
+  // ticking clock
+  (function(){
+    const c=document.getElementById('clock');
+    for(let i=0;i<12;i++){
+      const m=document.createElement('div');m.className='mark';
+      m.style.transform='rotate('+(i*30)+'deg)';
+      c.insertBefore(m,c.firstChild);
+    }
+  })();
+  let ticking=null;
+  function startClock(){
+    if(ticking)return;
+    let s=0,m=0,h=0;
+    const sh=document.getElementById('sh'),mh=document.getElementById('mh'),hh=document.getElementById('hh');
+    const draw=()=>{
+      sh.style.transform='rotate('+(s*6)+'deg)';
+      mh.style.transform='rotate('+(m*6)+'deg)';
+      hh.style.transform='rotate('+(h*30)+'deg)';
+    };
+    draw();
+    ticking=setInterval(()=>{
+      s++; m+=0.5; h+=0.05; // hands spin faster for fun
+      draw();
+    },500);
+  }
 
   function confetti(){
     const colors=['#ff7aa2','#ffd23f','#7bd389','#6ec6ff','#ffb3c6'];
@@ -192,21 +284,9 @@
     }
   }
 
-  // fallback if soru.jpg is missing: cute drawn plate
+  // fallback if soru.jpg is missing
   document.getElementById('memeImg').addEventListener('error',function(){
-    this.outerHTML=`<svg viewBox="0 30 300 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <rect y="0" width="300" height="300" fill="#fff1b8"/>
-      <ellipse cx="150" cy="160" rx="115" ry="70" fill="#fff" stroke="#4a2c3a" stroke-width="5"/>
-      <ellipse cx="150" cy="155" rx="80" ry="45" fill="#fffdf6" stroke="#e8d9b0" stroke-width="3"/>
-      <g fill="#fff" stroke="#e5d7b8" stroke-width="2">
-        <circle cx="120" cy="145" r="12"/><circle cx="140" cy="135" r="13"/><circle cx="162" cy="138" r="12"/>
-        <circle cx="180" cy="150" r="12"/><circle cx="130" cy="160" r="12"/><circle cx="155" cy="158" r="13"/>
-      </g>
-      <circle cx="190" cy="170" r="11" fill="#ff7aa2"/><circle cx="110" cy="170" r="9" fill="#7bd389"/>
-      <path d="M115 85 q-10 -20 0 -38 M150 80 q-10 -22 0 -42 M185 85 q-10 -20 0 -38" stroke="#c9a7b5" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <circle cx="135" cy="148" r="3" fill="#4a2c3a"/><circle cx="165" cy="148" r="3" fill="#4a2c3a"/>
-      <path d="M140 160 q10 9 20 0" stroke="#4a2c3a" stroke-width="3" fill="none" stroke-linecap="round"/>
-    </svg>`;
+    this.outerHTML='<svg viewBox="0 0 300 226" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="226" fill="#fff1b8"/><text x="150" y="130" font-size="80" text-anchor="middle">🍛</text></svg>';
   });
 </script>
 </body>
