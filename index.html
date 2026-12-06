@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Vaanga Pazhagalam – Part 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffd6e0; --pink-deep:#ff7aa2; --yellow:#fff1b8; --cream:#fffaf0;
+    --ink:#4a2c3a; --green:#7bd389;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Baloo 2',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(circle at 20% 15%,var(--yellow) 0,transparent 45%),
+               radial-gradient(circle at 85% 85%,var(--pink) 0,transparent 50%),
+               var(--cream);
+    min-height:100vh;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:20px;
+  }
+  .float{position:fixed;font-size:22px;opacity:.55;pointer-events:none;animation:drift linear infinite;z-index:0}
+  @keyframes drift{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+
+  .card{
+    position:relative;z-index:1;width:100%;max-width:420px;background:#fff;border-radius:28px;
+    padding:34px 24px 30px;text-align:center;border:3px dashed var(--pink-deep);
+    box-shadow:0 14px 0 -4px var(--pink),0 22px 40px rgba(255,122,162,.25);
+  }
+  .tag{font-family:'Caveat',cursive;font-size:20px;color:var(--pink-deep);letter-spacing:.5px}
+  h1{font-size:34px;line-height:1.1;font-weight:800;margin:4px 0 2px}
+  h1 span{display:block;font-family:'Caveat',cursive;font-size:26px;color:#b58500;font-weight:700}
+  .bowl{font-size:64px;margin:18px 0 6px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  .q{font-size:22px;font-weight:700;margin:6px 0 26px;line-height:1.35}
+  .q em{font-style:normal;color:var(--pink-deep)}
+
+  .btns{display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px}
+  button{
+    font-family:inherit;font-weight:800;font-size:20px;border:none;cursor:pointer;
+    padding:12px 34px;border-radius:999px;transition:transform .15s;
+  }
+  #yes{background:var(--green);color:#fff;box-shadow:0 5px 0 #4fa95e;animation:pulse 1.6s infinite}
+  #yes:active{transform:translateY(3px);box-shadow:0 2px 0 #4fa95e}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  #no{background:#eee;color:#888;box-shadow:0 5px 0 #ccc;touch-action:none;user-select:none}
+  #no.loose{position:fixed;z-index:50;transition:left .18s ease-out,top .18s ease-out}
+
+  #screen2{display:none}
+  .yay{font-family:'Caveat',cursive;font-size:44px;color:var(--pink-deep);line-height:1}
+  .meme{
+    position:relative;margin:16px auto 20px;width:100%;max-width:340px;aspect-ratio:515/388;
+    border-radius:20px;overflow:hidden;border:4px solid var(--ink);background:var(--yellow);
+    transform:rotate(-2deg);box-shadow:6px 6px 0 var(--pink-deep);
+  }
+  .meme img,.meme svg{width:100%;height:100%;object-fit:cover;display:block}
+  .meme .cap{
+    position:absolute;left:0;right:0;bottom:10px;padding:0 10px;
+    font-family:Impact,'Baloo 2',sans-serif;font-weight:800;font-size:26px;color:#fff;
+    text-transform:uppercase;letter-spacing:.5px;
+    text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 0 #000;
+  }
+  .info{background:var(--cream);border-radius:18px;padding:16px;margin:8px 0 14px;text-align:left;border:2px solid var(--yellow)}
+  .row{display:flex;gap:12px;align-items:center;padding:6px 0;font-size:18px;font-weight:700}
+  .row .ic{font-size:26px;width:34px;text-align:center}
+  .row small{display:block;font-weight:500;font-size:14px;opacity:.7}
+  .maps{
+    display:inline-block;margin-top:4px;background:var(--pink-deep);color:#fff;text-decoration:none;
+    font-weight:800;padding:11px 24px;border-radius:999px;box-shadow:0 5px 0 #d9567f;font-size:17px
+  }
+  .walk{font-size:19px;font-weight:700;margin:20px 0 8px;line-height:1.4}
+  .walker{font-size:30px;display:inline-block;animation:walk 3s linear infinite}
+  @keyframes walk{0%{transform:translateX(-40px)}50%{transform:translateX(40px)}50.01%{transform:translateX(40px) scaleX(-1)}100%{transform:translateX(-40px) scaleX(-1)}}
+  .board{
+    font-family:'Caveat',cursive;font-size:24px;margin-top:16px;padding:12px 14px;
+    background:var(--yellow);border-radius:12px;transform:rotate(1.5deg);border:2px dashed #d4a700
+  }
+  .foot{font-family:'Caveat',cursive;font-size:18px;opacity:.6;margin-top:18px}
+  .confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:100;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+  .pop{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- SCREEN 1 -->
+  <section id="screen1">
+    <div class="tag">~ oru chinna invitation ~</div>
+    <h1>Vaanga Pazhagalam<span>Part 1</span></h1>
+    <div class="bowl">🍜</div>
+    <p class="q">Hello <em>Chamathu pulla</em>,<br>soru saapda polaam variya?</p>
+    <div class="btns">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 -->
+  <section id="screen2">
+    <div class="yay">Yaaaay! 🎉</div>
+
+    <div class="meme">
+      <img id="memeImg" src="soru.jpg" alt="Odi vaanga soru podraanga">
+    </div>
+
+    <div class="info">
+      <div class="row"><span class="ic">📅</span><div>Saturday, 12 Dec<small>Sanikizhamai</small></div></div>
+      <div class="row"><span class="ic">⏰</span><div>5:00 PM<small>Konjam late aanaalum paravaala 😄</small></div></div>
+      <div class="row"><span class="ic">📍</span><div>INDCHICOO<small>Race Course, Coimbatore</small></div></div>
+      <div style="text-align:center;margin-top:10px">
+        <a class="maps" href="https://maps.app.goo.gl/BbdzGe6ga4UoPAs16" target="_blank" rel="noopener">Open in Maps 🗺️</a>
+      </div>
+    </div>
+
+    <p class="walk">Nalla thinnuttu, digestion-ku romantic-aa<br>oru round walk povom Race Course-la 💕</p>
+    <div class="walker">🚶‍♂️🚶‍♀️</div>
+
+    <div class="board">Gate kitta "Chamathu pulla" board pidichu nikkuren 🪧</div>
+
+    <div class="foot">Vaanga Pazhagalam · Part 1</div>
+  </section>
+</div>
+
+<script>
+  // floating food emojis
+  const foods=['🍜','🥟','🍤','🌶️','🍚','💛','🥢'];
+  for(let i=0;i<12;i++){
+    const f=document.createElement('div');f.className='float';
+    f.textContent=foods[i%foods.length];
+    f.style.left=Math.random()*100+'vw';
+    f.style.animationDuration=(12+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*20)+'s';
+    document.body.appendChild(f);
+  }
+
+  // runaway No button
+  const no=document.getElementById('no');
+  function runAway(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    const r=no.getBoundingClientRect();
+    if(!no.classList.contains('loose')){
+      no.style.left=r.left+'px';no.style.top=r.top+'px';
+      no.classList.add('loose');
+      void no.offsetWidth;
+    }
+    const pad=12, w=r.width, h=r.height;
+    const maxX=window.innerWidth-w-pad, maxY=window.innerHeight-h-pad;
+    let x,y,tries=0;
+    do{
+      x=pad+Math.random()*(maxX-pad);
+      y=pad+Math.random()*(maxY-pad);
+      tries++;
+    }while(tries<20 && Math.hypot(x-r.left,y-r.top)<150);
+    no.style.left=x+'px';no.style.top=y+'px';
+  }
+  no.addEventListener('mouseenter',runAway);
+  no.addEventListener('pointerdown',runAway);
+  no.addEventListener('touchstart',runAway,{passive:false});
+  no.addEventListener('click',runAway);
+  // also dodge when cursor gets close (desktop)
+  document.addEventListener('mousemove',e=>{
+    const r=no.getBoundingClientRect();
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<70) runAway();
+  });
+
+  // Yes
+  document.getElementById('yes').addEventListener('click',()=>{
+    no.remove();
+    document.getElementById('screen1').style.display='none';
+    const s2=document.getElementById('screen2');
+    s2.style.display='block';s2.classList.add('pop');
+    window.scrollTo({top:0,behavior:'smooth'});
+    confetti();
+  });
+
+  function confetti(){
+    const colors=['#ff7aa2','#ffd23f','#7bd389','#6ec6ff','#ffb3c6'];
+    for(let i=0;i<120;i++){
+      const c=document.createElement('div');c.className='confetti';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDuration=(2+Math.random()*2.5)+'s';
+      c.style.animationDelay=(Math.random()*.6)+'s';
+      if(Math.random()>.5)c.style.borderRadius='50%';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),5500);
+    }
+  }
+
+  // fallback if soru.jpg is missing: cute drawn plate
+  document.getElementById('memeImg').addEventListener('error',function(){
+    this.outerHTML=`<svg viewBox="0 30 300 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <rect y="0" width="300" height="300" fill="#fff1b8"/>
+      <ellipse cx="150" cy="160" rx="115" ry="70" fill="#fff" stroke="#4a2c3a" stroke-width="5"/>
+      <ellipse cx="150" cy="155" rx="80" ry="45" fill="#fffdf6" stroke="#e8d9b0" stroke-width="3"/>
+      <g fill="#fff" stroke="#e5d7b8" stroke-width="2">
+        <circle cx="120" cy="145" r="12"/><circle cx="140" cy="135" r="13"/><circle cx="162" cy="138" r="12"/>
+        <circle cx="180" cy="150" r="12"/><circle cx="130" cy="160" r="12"/><circle cx="155" cy="158" r="13"/>
+      </g>
+      <circle cx="190" cy="170" r="11" fill="#ff7aa2"/><circle cx="110" cy="170" r="9" fill="#7bd389"/>
+      <path d="M115 85 q-10 -20 0 -38 M150 80 q-10 -22 0 -42 M185 85 q-10 -20 0 -38" stroke="#c9a7b5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="135" cy="148" r="3" fill="#4a2c3a"/><circle cx="165" cy="148" r="3" fill="#4a2c3a"/>
+      <path d="M140 160 q10 9 20 0" stroke="#4a2c3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  });
+</script>
+</body>
+</html>
